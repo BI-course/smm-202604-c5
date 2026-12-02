@@ -49,6 +49,14 @@
 | **Name**                                                                                                                              |  Macharia Mark Muriithi   |
 | **What part of the lab did you personally<br/>contribute to (provide a link to the<br/>branch(es)), and what did you learn from it?** | I worked on the recommender endpoint. First I saved the model as a .joblib file and moved it to the file directory of the project, edited the api.py file to match the correct route of my joblib file. I then tested it in my terminal using the example CURL and also updated the recommender example in frontend/api_consumer_from_dev_flask.py. This is my branch: https://github.com/BI-course/smm-202604-c5/edit/feature/recommender  |
 
+**Member 6:**
+
+| **Details**                                                                                                                           | **Comment** |
+|:--------------------------------------------------------------------------------------------------------------------------------------|:------------|
+| **Student ID**                                                                                                                        | 166102 |
+| **Name**                                                                                                                              | Mark Ndung'u Kinuthia |
+| **What part of the lab did you personally<br/>contribute to (provide a link to the<br/>branch(es)), and what did you learn from it?** | I set up the local production deployment with Docker, Gunicorn and Nginx (issue #7). I ran the API in two Gunicorn containers behind Nginx, which handles HTTPS and forwards `/api/` traffic to them, then tested all four endpoints (regression, classification, clustering and recommender) over `https://localhost` and recorded the requests and responses in `deployment/local-docker-nginx.md`. I fixed two problems on the way: XAMPP's Apache was holding ports 80 and 443, and Docker was reusing volumes from an older copy of the repo. I also reviewed and merged Bakhita's Render deployment pull requests. Branch: https://github.com/BI-course/smm-202604-c5/tree/deploy/docker-nginx <br/>**Learned:** Gunicorn runs several worker processes, so the API can answer more than one request at a time, unlike the Flask development server. Nginx sits in front, handles HTTPS, spreads requests across the two app containers and keeps the app server off the public ports. Because the models load from the saved `.joblib` files, the containers serve the same pipelines the notebooks saved, with no retraining. |
+
 ## Chosen Level of Difficulty
 
 **Specify the chosen level of difficulty** (baseline, intermediate, or advanced): Intermediate
