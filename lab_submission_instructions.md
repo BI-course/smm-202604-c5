@@ -14,35 +14,47 @@
  
 **Member 2:**
 
-| **Details**                                                                                                                           | **Comment** |
-|:--------------------------------------------------------------------------------------------------------------------------------------|:------------|
-| **Student ID**                                                                                                                        |             |
-| **Name**                                                                                                                              |             |
-| **What part of the lab did you personally<br/>contribute to (provide a link to the<br/>branch(es)), and what did you learn from it?** |             |
+| **Details** | **Comment** |
+|:---|:---|
+| **Student ID** | 151311 |
+| **Name** | Ndimanya Akilimali |
+| **What part of the lab did you personally contribute to (provide a link to the branch(es)), and what did you learn from it?** | I saved our trained Ridge Regression pipeline using Joblib and integrated it into a Flask REST API to predict daily retail sales revenue in Kenyan shillings. I updated the API request examples and successfully tested the endpoint using cURL. Through this work, I learned how to serve trained machine learning models without retraining them, process JSON requests, and return predictions through a REST API. **GitHub branch:** https://github.com/BI-course/smm-202604-c5/tree/feature/regression |
+
+
+
 
 **Member 3:**
 
 | **Details**                                                                                                                           | **Comment** |
 |:--------------------------------------------------------------------------------------------------------------------------------------|:------------|
-| **Student ID**                                                                                                                        |             |
-| **Name**                                                                                                                              |             |
-| **What part of the lab did you personally<br/>contribute to (provide a link to the<br/>branch(es)), and what did you learn from it?** |             |
+| **Student ID**                                                                                                                        |     158787        |
+| **Name**                                                                                                                              |    Macharia Justin Ngunjiri         |
+| **What part of the lab did you personally<br/>contribute to (provide a link to the<br/>branch(es)), and what did you learn from it?** | I built the classification endpoint. I re-ran our group's corporate distress notebook and saved the whole tuned pipeline (preprocessing + SMOTE + Random Forest) with joblib as model/corporate_distress_classifier.joblib. I then edited api.py so it loads that file once at startup and serves POST /api/v1/models/corporate-distress-classifier/predictions, returning the predicted distress category and the class probabilities. I also updated the example payload in frontend/api_consumer_from_dev_flask.py, tested it locally, and merged it into main through pull requests. Branch: https://github.com/BI-course/smm-202604-c5/tree/feature/classification. What I learned: the saved pipeline is the deployment artifact. SMOTE only runs during training, so the pipeline skips it at prediction time. The scikit-learn version used for training must match the one used for serving (a 1.6.1 versus 1.9.0 mismatch crashed my first model load). Models are loaded once at startup and never trained inside api.py.    |
+
 
 **Member 4:**
 
 | **Details**                                                                                                                           | **Comment** |
 |:--------------------------------------------------------------------------------------------------------------------------------------|:------------|
-| **Student ID**                                                                                                                        |             |
-| **Name**                                                                                                                              |             |
-| **What part of the lab did you personally<br/>contribute to (provide a link to the<br/>branch(es)), and what did you learn from it?** |             |
+| **Student ID**                                                                                                                        | 165916            |
+| **Name**                                                                                                                              | Richard Kituyi            |
+| **What part of the lab did you personally<br/>contribute to (provide a link to the<br/>branch(es)), and what did you learn from it?** | I worked on the clustering endpoint.I saved the model as a joblib file and moved it to the right file directory. I then edited api.py file to match the correct route of the joblib file. I then tested it is running well on the terminal and provided a cURL with my own example for testing purposes and it returned a clustering value of 3, confirming it is working as intended. I also updated the clustering example in frontend/api_consumer_from_dev_flask.py. The branch I used to make the changes was https://github.com/BI-course/smm-202604-c5/tree/feature/clustering. I learned that a model trained on Colab would not load locally so the training and serving environments must match, and I had to retrain in the project environment. I also learned that for K-Means the preprocessing (imputer and scaler) must be saved with the model and applied at prediction time, because the model alone cannot handle raw requests.     |
 
 **Member 5:**
 
 | **Details**                                                                                                                           | **Comment** |
 |:--------------------------------------------------------------------------------------------------------------------------------------|:------------|
-| **Student ID**                                                                                                                        |             |
-| **Name**                                                                                                                              |             |
-| **What part of the lab did you personally<br/>contribute to (provide a link to the<br/>branch(es)), and what did you learn from it?** |             |
+| **Student ID**                                                                                                                        |    166483   |
+| **Name**                                                                                                                              |  Macharia Mark Muriithi   |
+| **What part of the lab did you personally<br/>contribute to (provide a link to the<br/>branch(es)), and what did you learn from it?** | I worked on the recommender endpoint. First I saved the model as a .joblib file and moved it to the file directory of the project, edited the api.py file to match the correct route of my joblib file. I then tested it in my terminal using the example CURL and also updated the recommender example in frontend/api_consumer_from_dev_flask.py. This is my branch: https://github.com/BI-course/smm-202604-c5/edit/feature/recommender  |
+
+**Member 6:**
+
+| **Details**                                                                                                                           | **Comment** |
+|:--------------------------------------------------------------------------------------------------------------------------------------|:------------|
+| **Student ID**                                                                                                                        | 166102 |
+| **Name**                                                                                                                              | Mark Ndung'u Kinuthia |
+| **What part of the lab did you personally<br/>contribute to (provide a link to the<br/>branch(es)), and what did you learn from it?** | I set up the local production deployment with Docker, Gunicorn and Nginx (issue #7). I ran the API in two Gunicorn containers behind Nginx, which handles HTTPS and forwards `/api/` traffic to them, then tested all four endpoints (regression, classification, clustering and recommender) over `https://localhost` and recorded the requests and responses in `deployment/local-docker-nginx.md`. I fixed two problems on the way: XAMPP's Apache was holding ports 80 and 443, and Docker was reusing volumes from an older copy of the repo. I also reviewed and merged Bakhita's Render deployment pull requests. Branch: https://github.com/BI-course/smm-202604-c5/tree/deploy/docker-nginx <br/>**Learned:** Gunicorn runs several worker processes, so the API can answer more than one request at a time, unlike the Flask development server. Nginx sits in front, handles HTTPS, spreads requests across the two app containers and keeps the app server off the public ports. Because the models load from the saved `.joblib` files, the containers serve the same pipelines the notebooks saved, with no retraining. |
 
 ## Chosen Level of Difficulty
 
