@@ -2,7 +2,7 @@
 
 ## Student Details and Individual Member Contributions
 
-**Name of the team on GitHub Classroom:**
+**Name of the team on GitHub Classroom:** 202604-C5
 
 **Member 1:**
 
@@ -10,7 +10,7 @@
 |:--------------------------------------------------------------------------------------------------------------------------------------|:------------|
 | **Student ID**                                                                                                                        |   166992          |
 | **Name**                                                                                                                              | Bakhita Rose           |
-| **What part of the lab did you personally<br/>contribute to (provide a link to the<br/>branch(es)), and what did you learn from it?** | To begin I ensured my branch has all the changes made. Created a web service in render.com. Deployed the service and ensure it was running then tested the 4 endpoints both on the curl and postman.https://github.com/BI-course/smm-202604-c5/tree/deploy/lab-smm/render-bakhita            |
+| **What part of the lab did you personally<br/>contribute to (provide a link to the<br/>branch(es)), and what did you learn from it?** | To begin I ensured my branch has all the changes made. Created a web service in render.com. Deployed the service and ensure it was running then tested the 4 endpoints both on the curl and postman against the public URL (https://smm-202604-c5-azas.onrender.com).My branch is https://github.com/BI-course/smm-202604-c5/tree/deploy/lab-smm/render-bakhita. **What I learned:** Deploying to Render has taught me that a model API only becomes useful once people can reach it from outside my own machine. I was able to connect a Render web service to a GitHub branch, and that the .joblib files and requirements.txt have to be in the repo for the build to work. Testing with cURL and Postman showed me that a deployment isn't confirmed when the build succeeds, but when every endpoint returns a correct prediction on the live URL.           |
  
 **Member 2:**
 
